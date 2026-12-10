@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first included dimension is three. The two-dimensional case, for which the paper gives Result 1, falls outside this guarded quantifier.",
+      "clause": "dimension",
+      "conclusion": "The proposition asks for an eligible bound-coherent state in each dimension in the guarded range.",
+      "definitions": "The type Fin d gives d rows and d columns over the complex numbers. A natural dimension with the lower bound has the same range as an integer dimension with that bound.",
+      "dependencies": "The dimension indexes both local copies, the number observable, and the matrix witnesses in wishpool_target_prop.",
+      "hypotheses": "The guard 3 ≤ d is the complete restriction on dimension. The density and coherence hypotheses constrain the witness inside the existential quantifier.",
+      "nonvacuity": "The guard holds at d = 3 and at every larger natural dimension. In each included dimension the matrix indices and positive local mode range are inhabited.",
+      "quantifiers": "For every natural dimension d satisfying d ≥ 3, the target asks for a matrix ρ that may depend on d. Its later universal quantifiers act on that same ρ.",
+      "scope_and_credit": "Stratton, Hsieh, and Skrzypczyk ask about higher-dimensional existence in § IX. TrureTuring issue #22599 specifies this as existence for every d ≥ 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive semidefinite condition permits zero eigenvalues. The unit trace excludes the zero matrix in every admissible dimension.",
+      "clause": "density",
+      "conclusion": "The source asks for a quantum state. The two predicates in Lean express that requirement directly.",
+      "definitions": "Matrix.PosSemidef is matrix positive semidefiniteness. The trace of the complex square matrix is the sum of its diagonal entries.",
+      "dependencies": "The matrix type is Matrix (Fin d) (Fin d) ℂ. Matrix.PosSemidef and Matrix.trace come from Mathlib.",
+      "hypotheses": "Positive semidefiniteness and unit trace jointly impose the density-matrix condition on the number-basis matrix.",
+      "nonvacuity": "The fixed upstream witness at d ≥ 3 has a positive semidefiniteness lemma and a unit-trace lemma, both used in result.",
+      "quantifiers": "For each included d, the two density conditions apply to the same existential matrix ρ that appears in all later conjuncts.",
+      "scope_and_credit": "The paper discusses states in §§ II and IV. The #22599 formulation spells out their finite-dimensional density-matrix conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Because L has distinct number eigenvalues, the two products coincide on every diagonal state. Off-diagonal entries can witness a difference.",
+      "clause": "nonzero-coherence",
+      "conclusion": "A nonzero commutator is equivalent to the Lean inequality between the two products. It supplies the required nonzero coherence.",
+      "definitions": "The commutator of ρ with L is their product in the written order minus their product in the reverse order.",
+      "dependencies": "The inequality uses boundCoherenceNumberOp, ordinary square matrix multiplication, and matrix inequality in wishpool_target_prop.",
+      "hypotheses": "This condition is required in addition to positive semidefiniteness, unit trace, and the exclusion of equal-amplitude pure states.",
+      "nonvacuity": "The upstream witness has nonzero coherence between distinct endpoint number levels for every d ≥ 3, as registered by witness_coherent.",
+      "quantifiers": "The noncommutation condition is imposed on the single existential ρ for each d, before the quantifiers over V and j.",
+      "scope_and_credit": "The paper defines coherence by this noncommutation test in § II and explicitly excludes incoherent states in the § IX question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Vanishing entries and states of rank greater than one can occur among the eligible density matrices. The excluded projectors have every component of modulus 1/√d.",
+      "clause": "equal-amplitude-exclusion",
+      "conclusion": "The excluded class is exactly the family of pure states having constant amplitude modulus in the specified number basis.",
+      "definitions": "The definition takes a real-valued function θ on Fin d and constructs the projector by the outer product of the normalized complex exponential vector and its conjugate.",
+      "dependencies": "boundCoherenceIsMaximallyCoherent uses Matrix.vecMulVec, pointwise complex conjugation, Complex.exp, and the real square root of d.",
+      "hypotheses": "The definition uses the same dimension and number basis as the density matrix. The lower bound on d makes the normalization denominator positive.",
+      "nonvacuity": "The upstream witness has a zero entry at row zero and column one in dimensions at least three. Equal-amplitude projectors have nonzero entries there.",
+      "quantifiers": "The negation of the existential family of real phases excludes equality to any normalized equal-amplitude pure state.",
+      "scope_and_credit": "Section IX excludes maximally coherent states. TrureTuring issue #22599 fixes the equal-amplitude pure-state interpretation for this higher-dimensional target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison includes j = 1 and j = d − 1. The zero mode of a state tracks trace, and the negative modes of Hermitian state matrices are adjoints of the positive modes with the same trace norm.",
+      "clause": "mode-no-gain",
+      "conclusion": "For each allowed pair (v, j), the output mode measure is at most the input mode measure. This rules out strict gain in every positive mode for the witness.",
+      "definitions": "The output quantity is the trace norm of the specified mode of the first marginal. The baseline is the trace norm of that same mode of a single input copy.",
+      "dependencies": "The comparison uses boundCoherenceAllowedUnitary, boundCoherenceFirstMarginal, and boundCoherenceModeCoherence. Its two sides have type ℝ.",
+      "hypotheses": "The unitary predicate is applied as a guard on v. The natural mode index j is cast to an integer for the signed mode selection.",
+      "nonvacuity": "The identity satisfies the unitary and commutator conditions. It returns the same first marginal for a trace-one input and realizes equality in the comparison.",
+      "quantifiers": "After fixing d and one witness ρ, the target quantifies over every allowed v and every positive local mode j in the inclusive range.",
+      "scope_and_credit": "Section IV Eq. (3) defines the gain and § IX asks about its obstruction. Issue #22599 records the simultaneous all-positive-mode reading used in the upstream result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The summation includes every second-subsystem index from zero through d − 1. With the identity interaction the marginal is ρ times its unit trace.",
+      "clause": "first-marginal",
+      "conclusion": "The definition produces the exact first marginal specified by the source before the local mode measure is evaluated.",
+      "definitions": "Conjugation by v acts on the product of two copies of ρ. Summing over equal second-factor indices implements tr_B and yields the marginal on A.",
+      "dependencies": "The code uses the Kronecker product, conjugate transpose, and a finite sum over Fin d. The archive identifies these entries with upstream partialTraceRight.",
+      "hypotheses": "The input uses two uncorrelated identical density matrices. The interaction acts unitarily on their joint product space.",
+      "nonvacuity": "The identity interaction is allowed and supplies a specific joint output and first marginal for every witness.",
+      "quantifiers": "For each input ρ and interaction v, the formula determines the output entry for every pair of first-subsystem indices r and s.",
+      "scope_and_credit": "The abstract specifies two uncorrelated copies. Section IV Eq. (3) specifies the output on A, and Appendix A Eq. (10) gives the second-index summation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first eigenvalue is zero and the last is d − 1. Every integer eigenvalue in between occurs once.",
+      "clause": "number-observable",
+      "conclusion": "The same operator from the source determines the local commutator and both terms of the total number observable.",
+      "definitions": "The number operator is diagonal in the number basis, with entry n.val at index n cast into the complex field.",
+      "dependencies": "The definition uses Fin d, Matrix.diagonal, and the natural-to-complex coercion for the eigenvalues.",
+      "hypotheses": "The local state space is complex d-dimensional and carries the stated basis indexed from zero through d − 1.",
+      "nonvacuity": "The domain Fin d contains the levels zero, one, and two for every admitted d, so distinct levels are available in the base case.",
+      "quantifiers": "For every dimension d, the operator is specified on each number-basis index n in Fin d.",
+      "scope_and_credit": "Section II fixes the nondegenerate truncated number operators for both subsystems. The same choice is used in issue #22599.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degenerate total-number eigenspaces permit unitary mixing within them. One-dimensional blocks allow phases, and the identity commutes with all the blocks.",
+      "clause": "allowed-unitary",
+      "conclusion": "The allowed interactions are exactly the joint number-conserving unitaries of the frozen statement.",
+      "definitions": "The matrix must be unitary and commute with the sum of the two tensor placements of the number operator. Each tensor factor has the same dimension d.",
+      "dependencies": "The predicate uses Matrix.unitaryGroup, boundCoherenceNumberOp, the Kronecker product, and the identity matrices on the local factors.",
+      "hypotheses": "Both membership in the unitary group and equality of the commuting products are required.",
+      "nonvacuity": "The identity matrix is in the unitary group and commutes with the total operator in every admissible dimension.",
+      "quantifiers": "For each d, the statement tests each complex matrix on the two-factor index space and requires the comparison for every one that passes this predicate.",
+      "scope_and_credit": "Section II characterizes allowed bipartite unitaries using the total observable. Section IV Eq. (3) optimizes over precisely these unitaries.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Mode zero is the diagonal. Positive j retains entries with higher row number, and the extreme positive index d − 1 retains only the endpoint entry.",
+      "clause": "signed-mode",
+      "conclusion": "The entries in Eq. (2) are exactly those with row r = s + j, which is the Lean guard r − s = j.",
+      "definitions": "The mode is the matrix supported on row index minus column index equal to j, retaining the selected entries of its argument.",
+      "dependencies": "boundCoherenceMode uses natural values of Fin d coerced to ℤ followed by an ordinary integer equality test.",
+      "hypotheses": "The two indices refer to the same local number basis. The difference is computed in the integers.",
+      "nonvacuity": "For every j in the positive comparison range there is a valid index pair r = j and s = 0, even if the input entry itself vanishes.",
+      "quantifiers": "For every integer mode j and each row r and column s, the definition selects the corresponding entry by the given index condition.",
+      "scope_and_credit": "Section III Eq. (2) defines the signed mode and describes the relation between positive and negative modes for states.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The norm is zero when the mode vanishes. The same expression applies to singular and full-rank modes.",
+      "clause": "trace-norm",
+      "conclusion": "The real part of the square root's trace gives exactly the nonnegative trace norm of the mode used in the inequality.",
+      "definitions": "The trace norm is the trace of the positive square root of p†p. This is the sum of singular values, also obtained with pp† as in § IV.",
+      "dependencies": "The Lean definition uses boundCoherenceMode, conjugate transpose, matrix multiplication, CFC.sqrt, matrix trace, and RCLike.re.",
+      "hypotheses": "The local matrix is square over ℂ. The matrix p†p is positive semidefinite for any such p, so its positive square root has real trace.",
+      "nonvacuity": "The quantity remains defined when a mode matrix vanishes. The target therefore compares every mode in its inclusive range, including modes absent from the input.",
+      "quantifiers": "For any supplied local matrix and integer mode, the definition first determines the mode matrix p and then evaluates one real-valued norm.",
+      "scope_and_credit": "Section IV defines the mode weight using the trace norm. The pinned upstream declaration uses the same mathematical quantity through traceNorm.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0c139467d73e4f431d6aeee6b253b79eae7a2f17c3785d83ff9949ea3eff7838",
+  "repository": "lean4human/L4H-20261210-042326-F518-BoundCoherenceInHigherDimensions",
+  "reviewer_operation": "site-review-nBtdZZTp2_bhAMSkGH9JoZbsIyiJ9aCScAI22pUOC6Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Target cover the complete two-copy interpretation recorded in issue #22599 of the question posed in arXiv v1 § IX. The audit accounts for the dimension and witness quantifiers, density and coherence conditions, equal-amplitude exclusion, total-number conservation, identical input copies, which subsystem is traced out, the signed modes and trace norm, and the universal no-gain inequality. Sections II–V supply the operational definitions and the qubit context.",
+  "source_digest": "0ee8af7696aef36cd3b2926c4569c2f86a48e051efb669129458b37864b625c2",
+  "target_id": "proposition"
+}
