@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-042326-F518-BoundCoherenceInHigherDimensions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does each integer dimension $d\\ge 3$ admit a bound-coherent state for the two-copy concentration protocol? The state must be a positive semidefinite matrix $\\rho$ with $\\operatorname{tr}\\rho=1$ and $[\\rho,L]\\ne 0$. It must differ from every equal-amplitude pure state $|\\psi\\rangle\\langle\\psi|$ with coordinates $\\psi_n=e^{i\\theta_n}/\\sqrt{d}$ for real phases $\\theta_n$.\n\nFor the same state, every allowed unitary $V$ and every integer $1\\le j\\le d-1$ must satisfy\n$$\nM^{(j)}\\!\\left(\\operatorname{tr}_B\\!\\left[V(\\rho\\otimes\\rho)V^\\dagger\\right]\\right)\n\\le M^{(j)}(\\rho)\n$$\nThe input is the product state of two identical copies of $\\rho$. The partial trace $\\operatorname{tr}_B$ gives the marginal on $A$.",
+          "title": "Do bound-coherent states exist in every dimension at least three?",
+          "value": "Bound-coherent states show that an input can already have nonzero, nonmaximal coherence while no total-number-conserving interaction of two copies can increase any positive mode of a single marginal."
+        },
+        "zh": {
+          "statement": "在双副本相干浓缩协议中，每个整数维度 $d\\ge 3$ 是否都存在束缚相干态？所求状态为半正定矩阵 $\\rho$，满足 $\\operatorname{tr}\\rho=1$ 与 $[\\rho,L]\\ne 0$。该状态不等于任何等幅纯态 $|\\psi\\rangle\\langle\\psi|$，其中 $\\psi_n=e^{i\\theta_n}/\\sqrt{d}$，$\\theta_n$ 为实相位。\n\n所求状态具有束缚相干性，即对所有允许的酉算符 $V$ 和所有整数 $1\\le j\\le d-1$ 都有\n$$\nM^{(j)}\\!\\left(\\operatorname{tr}_B\\!\\left[V(\\rho\\otimes\\rho)V^\\dagger\\right]\\right)\n\\le M^{(j)}(\\rho)\n$$\n输入为 $\\rho$ 的两个相同副本的乘积态。偏迹 $\\operatorname{tr}_B$ 给出子系统 $A$ 的边缘态。",
+          "title": "维度至少为三的系统中是否总有束缚相干态",
+          "value": "束缚相干态说明，即使输入具有非零且非最大的相干性，任何守恒总数目算符的双副本相互作用也可能无法增强单个边缘态的任何正模式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Benjamin Stratton",
+          "Chung-Yun Hsieh",
+          "Paul Skrzypczyk"
+        ],
+        "locator": "§ IX (Discussion), final paragraph, printed p. 5 and PDF p. 5. “We leave it open to determine if such states exist in higher dimensions.”",
+        "path": "README.md",
+        "prior_credit": "Stratton, Hsieh, and Skrzypczyk posed the higher-dimensional question in arXiv v1. TrureTuring proves the existence statement for every dimension at least three in D5.S3.Quantum.Measurement.BoundCoherenceHigherDimensions.result at revision 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+        "revision": "9e4ca3a622b74a8cef53c04ae960e2b587cdb0b1",
+        "sha256": "0ee8af7696aef36cd3b2926c4569c2f86a48e051efb669129458b37864b625c2"
+      },
+      "state": "preparing",
+      "target_digest": "1ddae5c9e0a49c70262ef3e99c90e6293ce744f73b3c489e43bf4eb1d397fc64"
+    }
+  }
 }
