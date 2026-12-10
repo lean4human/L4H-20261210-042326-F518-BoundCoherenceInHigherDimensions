@@ -24,6 +24,30 @@
           "value": "束缚相干态说明，即使输入具有非零且非最大的相干性，任何守恒总数目算符的双副本相互作用也可能无法增强单个边缘态的任何正模式。"
         }
       },
+      "review": {
+        "boundary_cases": "The target begins at d = 3 and includes j = 1 and j = d − 1. Negative modes have the same trace norms as their positive counterparts for Hermitian states. The zero mode has trace norm one for a density matrix.",
+        "correspondence": {
+          "conclusion": "For every allowed interaction on two identical product copies and every integer positive local mode j from 1 to d − 1, the first output marginal's mode trace norm is at most that of the input.",
+          "correspondence": "The frozen Lean declaration quantifies in the order dimension, witness, allowed interaction, and mode. Its elementary matrix predicates and definitions are anchored to the frozen README. The source's two equivalent trace-norm formulas express the same sum of singular values.",
+          "definitions": "Sections II–IV define the truncated local number observable, the allowed bipartite unitaries, signed modes, trace norm, and first marginal. Issue #22599 specifies the equal-amplitude pure-state class excluded by the target.",
+          "hypotheses": "For each d ≥ 3 the witness is a positive semidefinite complex d by d matrix of trace one, has a nonzero commutator with L, and lies outside the equal-amplitude pure-state class. The interaction is unitary and conserves total number.",
+          "reviewer": "site-review-nBtdZZTp2_bhAMSkGH9JoZbsIyiJ9aCScAI22pUOC6Y",
+          "scope": "The target is the affirmative existence proposition for two identical copies, equal local dimensions, the specified generator, and the A marginal. The paper's separate questions about many-copy protocols, extra incoherent states, and initially correlated inputs each have their own scope.",
+          "source_statement": "ArXiv v1, printed and PDF p. 5, § IX final paragraph asks whether the bound-coherent states just discussed exist in higher dimensions. Issue #22599 records the exact every-dimension interpretation displayed in the frozen README."
+        },
+        "dependencies": "The file target imports Mathlib for the complex matrix operations, positive semidefiniteness, the unitary group, functional-calculus square root and finite sums. The solution cites the separate pinned TrureTuring result.",
+        "domains": "Dimensions and positive comparison indices use natural numbers with explicit bounds. Mode extraction computes a signed integer index difference. Local matrices are complex and the comparison is real-valued.",
+        "evidence": {
+          "audit_sha256": "8448888d124d17019f21cbdcabfb69ac330e1b6d8437eede40bf10ac96a559d1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0c139467d73e4f431d6aeee6b253b79eae7a2f17c3785d83ff9949ea3eff7838"
+        },
+        "nonvacuity": "The dimension guard includes three, the mode interval is populated, and identity is an allowed interaction giving equality for a density matrix. The fixed upstream declaration supplies a density witness with nonzero, nonmaximal coherence in every admissible dimension.",
+        "preparer": "site-publication-9e4ca3a622b74a8cef53c04ae960e2b587cdb0b1",
+        "reviewer": "site-review-nBtdZZTp2_bhAMSkGH9JoZbsIyiJ9aCScAI22pUOC6Y",
+        "source_sha256": "0ee8af7696aef36cd3b2926c4569c2f86a48e051efb669129458b37864b625c2",
+        "target_digest": "1ddae5c9e0a49c70262ef3e99c90e6293ce744f73b3c489e43bf4eb1d397fc64"
+      },
       "source": {
         "authors": [
           "Benjamin Stratton",
@@ -36,7 +60,7 @@
         "revision": "9e4ca3a622b74a8cef53c04ae960e2b587cdb0b1",
         "sha256": "0ee8af7696aef36cd3b2926c4569c2f86a48e051efb669129458b37864b625c2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1ddae5c9e0a49c70262ef3e99c90e6293ce744f73b3c489e43bf4eb1d397fc64"
     }
   }
